@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NetSuite – Subnet Lab</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f4f6fb;--card:#fff;--tx:#0f172a;--mu:#64748b;--bd:#e2e8f0;--a:#4f46e5;--b:#06b6d4;--ok:#16a34a;--er:#dc2626;--cd:#f1f5f9}
+
+:root[data-theme=dark]{--bg:#0a0f1e;--card:#111a30;--tx:#e8edf9;--mu:#8b9ac0;--bd:#24304f;--a:#818cf8;--b:#22d3ee;--cd:#0b1326;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background-attachment:fixed;transition:background .5s,color .4s}
+:root[data-theme=light] body{background-image:linear-gradient(160deg,#eef2ff 0%,#f0fdfa 55%,#fff7ed 100%)}
+:root[data-theme=light] .card{box-shadow:0 2px 12px #4f46e514;border-color:#e0e7ff}
+:root[data-theme=light] .orb{opacity:.16}
+:root[data-theme=light] pre{background:#1e1b4b}
+:root[data-theme=dark] body{background-image:radial-gradient(1100px 600px at 10% -10%,#1e1b4b 0%,transparent 60%),radial-gradient(900px 500px at 100% 110%,#083344 0%,transparent 60%);background-color:#070b18}
+:root[data-theme=dark] .card{box-shadow:0 0 0 1px #818cf81f,0 10px 34px #0008;background:linear-gradient(180deg,#14203d,#0f1830)}
+:root[data-theme=dark] .logo{filter:drop-shadow(0 0 10px #22d3ee88)}
+:root[data-theme=dark] .btn{box-shadow:0 0 18px #6366f166}
+:root[data-theme=dark] .orb{opacity:.38}
+.go{display:flex;flex-direction:column;gap:4px;text-align:left;border:1px solid var(--bd);background:var(--cd);color:var(--tx);padding:14px;border-radius:14px;cursor:pointer;transition:.25s;font:inherit;animation:up .5s both}
+.go:hover{border-color:var(--a);transform:translateY(-4px) scale(1.02)}.go b{font-size:15px}.go span{font-size:12px;color:var(--mu)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:hidden}
+.orb{position:fixed;border-radius:50%;filter:blur(90px);opacity:.28;z-index:0;animation:fl 14s ease-in-out infinite alternate;pointer-events:none}
+.o1{width:340px;height:340px;background:var(--a);top:-80px;left:-80px}.o2{width:300px;height:300px;background:var(--b);bottom:-60px;right:-60px;animation-delay:-6s}
+@keyframes fl{to{transform:translate(60px,40px) scale(1.2)}}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;gap:10px;align-items:center;padding:10px 14px;background:color-mix(in srgb,var(--card) 80%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--bd);flex-wrap:wrap}
+.logo{font-weight:800;font-size:18px;background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.ws{display:flex;gap:4px;background:var(--cd);padding:3px;border-radius:12px;overflow-x:auto;flex:1}
+.ws button{border:0;background:none;color:var(--mu);padding:7px 12px;border-radius:9px;font-weight:600;cursor:pointer;white-space:nowrap;transition:.25s}
+.ws button.on{background:linear-gradient(90deg,var(--a),var(--b));color:#fff;box-shadow:0 4px 14px #4f46e555}
+.ic{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;padding:6px 10px;cursor:pointer}
+.layout{position:relative;z-index:1;display:grid;grid-template-columns:200px 1fr;gap:14px;padding:14px;max-width:1200px;margin:auto}
+nav{display:flex;flex-direction:column;gap:4px;position:sticky;top:70px;align-self:start}
+nav button{text-align:left;border:1px solid transparent;background:none;color:var(--tx);padding:10px 12px;border-radius:10px;cursor:pointer;font-size:14px;transition:.2s}
+nav button:hover{background:var(--card);transform:translateX(4px)}nav button.on{background:var(--card);border-color:var(--a);color:var(--a);font-weight:700}
+@media(max-width:720px){.layout{grid-template-columns:1fr}nav{flex-direction:row;overflow-x:auto;position:static}nav button{white-space:nowrap;background:var(--card)}}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;margin-bottom:14px;animation:up .5s both;transition:.25s}
+.card:hover{box-shadow:0 10px 30px #0002;transform:translateY(-2px)}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+h2{margin:0 0 4px;font-size:20px}h3{margin:0 0 8px;font-size:16px}.mu{color:var(--mu);font-size:13px}
+input,select{background:var(--cd);color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:9px 11px;font:inherit;width:100%;min-width:0;transition:.2s}
+input:focus,select:focus{outline:2px solid var(--a);border-color:transparent}
+label{display:block;font-size:12px;color:var(--mu);margin:0 0 3px}.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:10px}
+.btn{border:0;background:linear-gradient(90deg,var(--a),var(--b));color:#fff;padding:9px 14px;border-radius:10px;font-weight:700;cursor:pointer;transition:.2s}.btn:hover{transform:translateY(-2px);filter:brightness(1.1)}.btn:active{transform:scale(.96)}
+.btn.g{background:var(--cd);color:var(--tx);border:1px solid var(--bd)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}.chip{border:1px solid var(--bd);background:var(--cd);color:var(--tx);padding:5px 12px;border-radius:99px;cursor:pointer;font-weight:600;transition:.2s}.chip:hover{border-color:var(--a);transform:scale(1.08)}
+.tw{overflow-x:auto;border:1px solid var(--bd);border-radius:12px}table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:8px 10px;text-align:left;white-space:nowrap;border-bottom:1px solid var(--bd)}th{background:var(--cd);color:var(--mu);font-size:11px;text-transform:uppercase}
+tbody tr{animation:up .4s both;animation-delay:calc(var(--i)*35ms)}tbody tr:hover{background:var(--cd)}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}.kv div{background:var(--cd);border-radius:12px;padding:10px;animation:up .4s both}.kv b{display:block;font-family:ui-monospace,monospace;font-size:14px;word-break:break-all}
+.err{color:var(--er);font-weight:600}.ok{color:var(--ok);font-weight:600}.warn{background:#f59e0b22;border:1px solid #f59e0b;padding:8px 12px;border-radius:10px;margin:8px 0}
+pre{background:#0b1020;color:#c7d2fe;padding:14px;border-radius:12px;overflow-x:auto;font-size:12.5px;margin:8px 0}
+.bits{display:flex;flex-wrap:wrap;gap:3px 10px;margin:8px 0}.oc{display:flex;gap:2px}.bit{width:24px;height:30px;border:0;border-radius:6px;font:700 13px monospace;cursor:pointer;color:#fff;transition:.2s}.bit:hover{transform:translateY(-3px)}
+.n{background:#4f46e5}.h{background:#0891b2}.bit.z{opacity:.55}
+.bar{display:flex;height:34px;border-radius:10px;overflow:hidden;margin:8px 0}.bar div{display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;transition:.5s;overflow:hidden}
+svg text{fill:var(--tx);font:12px system-ui}.fl{stroke-dasharray:6 6;animation:da 1s linear infinite}@keyframes da{to{stroke-dashoffset:-12}}
+.pulse{animation:pl 2s infinite}@keyframes pl{50%{opacity:.5}}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--ok);margin-right:6px}
+@keyframes grow{from{transform:scaleX(0)}}.bar div{transform-origin:left;animation:grow .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes sh{to{background-position:200% 0}}.logo{background-image:linear-gradient(90deg,var(--a),var(--b),var(--a));background-size:200% auto;animation:sh 4s linear infinite}
+.btn{position:relative;overflow:hidden}.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,#fff6 50%,transparent 70%);transform:translateX(-100%);transition:transform .6s}.btn:hover::after{transform:translateX(100%)}
+@keyframes pop{from{opacity:0;transform:scale(.6)}}.chip{animation:pop .4s both}nav button{animation:up .4s both}.ws button{animation:pop .4s both}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:10px 0}.big div{border-radius:16px;padding:14px;color:#fff;background:linear-gradient(135deg,var(--a),var(--b));animation:pop .5s both;transition:.25s}.big div:hover{transform:translateY(-4px) rotate(-1deg)}.big div:nth-child(2){animation-delay:.08s}.big div:nth-child(3){animation-delay:.16s}.big div:nth-child(4){animation-delay:.24s}
+.big b{display:block;font-size:30px;line-height:1.1}.big span{font-size:12px;opacity:.9}
+@keyframes fl2{0%{box-shadow:0 0 0 0 #06b6d4aa;background:color-mix(in srgb,var(--b) 25%,var(--cd))}100%{box-shadow:0 0 0 12px #06b6d400}}input.flash{animation:fl2 .7s ease-out}
+tr.hl td{background:color-mix(in srgb,var(--a) 20%,transparent);font-weight:700}#out .card{animation:none}
+#tip{position:fixed;z-index:30;pointer-events:none;background:#0f172a;color:#fff;padding:9px 13px;border-radius:12px;font-size:12.5px;line-height:1.45;opacity:0;transform:translateY(6px) scale(.96);transition:opacity .15s,transform .15s;max-width:240px;box-shadow:0 10px 28px #0007}#tip.on{opacity:1;transform:none}
+.sg{cursor:pointer;transition:filter .2s,flex .5s}.sg:hover{filter:brightness(1.18) saturate(1.2)}.bar div.fr{background:repeating-linear-gradient(45deg,var(--cd) 0 6px,var(--bd) 6px 12px);color:var(--mu)}
+.sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+@keyframes rfb{0%,55%{box-shadow:0 0 0 3px var(--b)}}@keyframes rfc{0%,55%{background:color-mix(in srgb,var(--b) 38%,transparent)}}tr.rf td{animation:rfc 1.8s ease-out}#vfree.rf{border-radius:12px;animation:rfb 1.8s ease-out}
+</style></head><body>
+<div class="orb o1"></div><div class="orb o2"></div>
+<header><span class="logo">⬡ NetSuite</span><div class="ws" id="ws"></div><button class="ic" id="th">◐</button></header>
+<div class="layout"><nav id="nav"></nav><main id="main"></main></div>
+<script>
+const $=s=>document.querySelector(s),pl=n=>n;
+const S={ws:'sub',tab:'calc',pre:null};
+const pre=()=>{const p=S.pre||{};S.pre=null;return p};
+const WS={sub:['Subnet Lab',{calc:'Subnet Calculator',analyzer:'IP Analyzer',vlsm:'VLSM Planner',binary:'Binary Lab'}],hist:['History',{hist:'Saved Calculations'}]};
+// ---------- engine ----------
+const i2n=s=>{const m=String(s).trim().match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/);if(!m)return null;const o=m.slice(1).map(Number);if(o.some(x=>x>255))return null;return((o[0]*16777216)+(o[1]<<16)+(o[2]<<8)+o[3])>>>0};
+const n2i=n=>[n>>>24,(n>>>16)&255,(n>>>8)&255,n&255].join('.');
+const mk=p=>p===0?0:(0xffffffff<<(32-p))>>>0;
+const m2p=m=>{const n=i2n(m);if(n===null)return null;let p=0;while(p<32&&(n&(1<<(31-p))))p++;return mk(p)===n?p:null};
+function parse(s){s=s.trim();const m=s.split(/[\/\s]+/);const ip=i2n(m[0]);if(ip===null)return{e:'Invalid IPv4 address. Use 4 numbers 0–255, e.g. 192.168.1.10/24'};let p=24;if(m[1]!==undefined){p=m[1].includes('.')?m2p(m[1]):(/^\d+$/.test(m[1])?+m[1]:null);if(p===null||p<0||p>32)return{e:'Invalid prefix or subnet mask (mask must be contiguous 1s then 0s, prefix 0–32).'}}return{ip,p}}
+function info(ip,p){const mask=mk(p),net=(ip&mask)>>>0,bc=(net|~mask)>>>0,tot=2**(32-p);let u,f,l;if(p===32){u=1;f=l=net}else if(p===31){u=2;f=net;l=bc}else{u=tot-2;f=net+1;l=bc-1}
+return{ip,p,mask,net,bc,tot,u,f,l,wild:(~mask)>>>0}}
+const cls=n=>{const a=n>>>24;return a<128?'A':a<192?'B':a<224?'C':a<240?'D (multicast)':'E (reserved)'};
+function priv(n){const a=n>>>24,b=(n>>>16)&255;if(a===10||(a===172&&b>=16&&b<32)||(a===192&&b===168))return'Private (RFC 1918)';if(a===127)return'Loopback';if(a===169&&b===254)return'Link-local (APIPA)';if(a===100&&b>=64&&b<128)return'CGNAT shared space';if(a>=224)return'Multicast/Reserved';return'Public'}
+const bin=n=>n2i(n).split('.').map(o=>(+o).toString(2).padStart(8,'0')).join('.');
+const sz=h=>{let b=1;while(2**b-2<h)b++;return b};
+const kv=o=>'<div class="kv">'+Object.entries(o).map(([k,v],i)=>`<div style="animation-delay:${i*30}ms"><span class="mu">${k}</span><b>${v}</b></div>`).join('')+'</div>';
+const tbl=(h,r)=>`<div class="tw"><table><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${r.map((x,i)=>`<tr style="--i:${Math.min(i,30)}">${x.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const row=i=>[n2i(i.net)+'/'+i.p,n2i(mk(i.p)),n2i(i.f),n2i(i.l),n2i(i.bc),i.tot,i.u];
+const H=['Network','Mask','First host','Last host','Broadcast','Total','Usable'];
+const COL=['#6366f1','#06b6d4','#10b981','#f59e0b','#ec4899','#8b5cf6','#ef4444','#14b8a6'];
+// ---------- history ----------
+const hist=()=>{try{return JSON.parse(localStorage.getItem('ns_h')||'[]')}catch(e){return[]}};
+const saveH=(tab,type,inp,sum,data)=>{const h=hist();h.unshift({id:Date.now()+'-'+Math.random().toString(36).slice(2,6),t:new Date().toLocaleString(),tab,type,inp,sum,data});try{localStorage.setItem('ns_h',JSON.stringify(h.slice(0,200)))}catch(e){}toast('Saved to history')};
+function toast(m){const d=document.createElement('div');d.textContent=m;d.style.cssText='position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--a);color:#fff;padding:10px 18px;border-radius:99px;z-index:20;animation:up .3s both';document.body.appendChild(d);setTimeout(()=>d.remove(),1600)}
+const dl=(n,t,mime)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:mime}));a.download=n;a.click()};
+// ---------- shell ----------
+function shell(){$('#ws').innerHTML=Object.entries(WS).map(([k,v])=>`<button class="${S.ws===k?'on':''}" data-w="${k}">${v[0]}</button>`).join('');
+$('#nav').innerHTML=Object.entries(WS[S.ws][1]).map(([k,v])=>`<button class="${S.tab===k?'on':''}" data-t="${k}">${v}</button>`).join('');
+$('#main').innerHTML='';V[S.tab]();}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){[S.ws,S.tab]=g.dataset.go.split('/');shell();scrollTo({top:0,behavior:'smooth'});return}const w=e.target.closest('[data-w]'),t=e.target.closest('[data-t]');if(w){S.ws=w.dataset.w;S.tab=Object.keys(WS[S.ws][1])[0];shell()}else if(t){S.tab=t.dataset.t;shell()}});
+const setTh=t=>{document.documentElement.dataset.theme=t;try{localStorage.setItem('ns_t',t)}catch(e){}$('#th').textContent=t==='dark'?'☀ Light':'🌙 Dark'};
+setTh((()=>{try{return localStorage.getItem('ns_t')}catch(e){}})()||'light');
+$('#th').onclick=()=>setTh(document.documentElement.dataset.theme==='dark'?'light':'dark');
+const card=h=>{const d=document.createElement('div');d.className='card';d.innerHTML=h;$('#main').appendChild(d);return d};
+const out=()=>{const d=document.createElement('div');d.id='out';$('#main').appendChild(d);return d};
+const baseIn=(id,v)=>`<label>Network / CIDR</label><input id="${id}" value="${v}" autocomplete="off">`;
+function live(ids,fn){const run=()=>{try{fn()}catch(e){$('#out').innerHTML=`<div class="card err">${e.message}</div>`}};ids.forEach(i=>document.getElementById(i).addEventListener('input',run));run()}
+function wire(tab,type,inp,sum,data){const b=$('#sv');if(b)b.onclick=()=>saveH(tab,type,inp,sum,data)}
+// ---------- Subnet Lab views ----------
+const V={};
+V.analyzer=()=>{const P=pre();card(`<h2>IP Address Analyzer</h2><p class="mu">Type 192.168.1.10/24 or "192.168.1.10 255.255.255.0". Updates live.</p>${baseIn('a',P.a||'192.168.1.10/24')}`);out();
+live(['a'],()=>{const r=parse($('#a').value);if(r.e)return $('#out').innerHTML=`<div class="card err">${r.e}</div>`;const i=info(r.ip,r.p);
+$('#out').innerHTML=`<div class="card"><h3>Results</h3>${kv({Address:n2i(i.ip),Mask:n2i(i.mask),CIDR:'/'+i.p,Network:n2i(i.net),Broadcast:n2i(i.bc),'First host':n2i(i.f),'Last host':n2i(i.l),'Total addrs':i.tot.toLocaleString(),Usable:i.u.toLocaleString(),'Network bits':i.p,'Host bits':32-i.p,Wildcard:n2i(i.wild),Type:priv(i.ip),'Legacy class':cls(i.ip)})}
+<h3 style="margin-top:12px">Binary</h3><pre>IP    ${bin(i.ip)}\nMask  ${bin(i.mask)}\nAND   ${bin(i.net)}  → network</pre>
+<p class="mu">${i.p>=31?(i.p===31?'/31 is a point-to-point link (RFC 3021): both addresses usable, no broadcast.':'/32 is a single host route: 1 address.'):`Usable = 2<sup>${32-i.p}</sup> − 2 = ${i.u.toLocaleString()} (network and broadcast reserved).`}</p><button class="btn g" id="sv">Save</button></div>`;wire('analyzer','Analyzer',$('#a').value,n2i(i.net)+'/'+i.p,{a:$('#a').value})})};
+function bindSeg(tips){const tip=$('#tip')||document.body.appendChild(Object.assign(document.createElement('div'),{id:'tip'}));const hide=()=>tip.classList.remove('on');
+document.querySelectorAll('.sg').forEach(el=>{el.onmouseenter=()=>{tip.innerHTML=tips[el.dataset.k];tip.classList.add('on')};el.onmousemove=e=>{tip.style.left=Math.max(8,Math.min(innerWidth-250,e.clientX+14))+'px';tip.style.top=(e.clientY+18)+'px'};el.onmouseleave=hide;
+el.onclick=()=>{hide();const t=document.getElementById(el.dataset.go);if(t){t.scrollIntoView({behavior:'smooth',block:'center'});t.classList.remove('rf');void t.offsetWidth;t.classList.add('rf')}}})}
+const cu=()=>document.querySelectorAll('.cnt').forEach(e=>{const t=+e.dataset.v,s=performance.now(),f=n=>{const q=Math.min(1,(n-s)/800);e.textContent=Math.round(t*(1-Math.pow(1-q,3))).toLocaleString();if(q<1)requestAnimationFrame(f)};requestAnimationFrame(f)});
+V.calc=()=>{const P=pre();
+card(`<h2>Subnet Calculator</h2><p class="mu">Change hosts and the subnet count adjusts to the maximum possible. Change subnets and hosts adjusts to the largest fit. Both are calculated together, live.</p>${baseIn('a',P.a||'192.168.1.0/24')}
+<div class="row" style="margin-top:8px"><div><label>Hosts needed per subnet</label><input id="h" type="number" min="1" value="${P.h!==undefined?P.h:32}"></div><div><label>Subnets needed</label><input id="n" type="number" min="1" value="${P.n!==undefined?P.n:4}"></div></div>
+<label>Quick hosts</label><div class="chips">${[2,6,14,30,32,62,126,254].map((x,i)=>`<button class="chip" style="animation-delay:${i*40}ms" data-f="h" data-v="${x}">${x}</button>`).join('')}</div>
+<label>Quick subnets</label><div class="chips">${[2,3,4,5,6,8,16,32,64].map((x,i)=>`<button class="chip" style="animation-delay:${i*40}ms" data-f="n" data-v="${x}">${x}</button>`).join('')}</div>`);
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{const e=$('#'+c.dataset.f);e.value=c.dataset.v;e.dispatchEvent(new Event('input'))});out();
+let last='h';
+const flash=t=>{t.classList.remove('flash');void t.offsetWidth;t.classList.add('flash')};
+const sync=src=>{const r=parse($('#a').value);if(r.e)return;const h=$('#h'),n=$('#n');
+if(src==='h'){const v=+h.value;if(!h.value.trim()||!(v>=1))return;const p=32-sz(v);n.value=p>=r.p?2**(p-r.p):'';flash(n)}
+else{const v=+n.value;if(!n.value.trim()||!(v>=1))return;const p=r.p+Math.ceil(Math.log2(v));h.value=p<=32?info(0,p).u:'';flash(h)}};
+['h','n'].forEach(k=>$('#'+k).addEventListener('input',()=>{last=k;sync(k)}));
+$('#a').addEventListener('input',()=>sync(last));
+live(['a','h','n'],()=>{
+const r=parse($('#a').value);if(r.e)return $('#out').innerHTML=`<div class="card err">${r.e}</div>`;
+const hv=$('#h').value.trim(),nv=$('#n').value.trim(),hq=hv?+hv:0,nq=nv?+nv:0;
+if(!hq&&!nq)return $('#out').innerHTML='<div class="card mu">Enter hosts, subnets, or both.</div>';
+if((hv&&!(hq>=1))||(nv&&!(nq>=1)))throw Error('Hosts and subnets must be whole numbers of at least 1.');
+const hb=hq?sz(hq):0,bw=nq?Math.ceil(Math.log2(nq)):0,maxP=hq?32-hb:32,minP=r.p+bw;
+if(minP>32)throw Error(`${nq} subnets need ${bw} borrowed bits but /${r.p} has only ${32-r.p} host bits.`);
+if(hq&&maxP<r.p)throw Error(`${hq} hosts need a /${maxP} or shorter prefix, but the parent network is only /${r.p}.`);
+if(hq&&nq&&minP>maxP)throw Error(`Conflict: ${nq} subnets need /${minP} or longer, but ${hq} hosts need /${maxP} or shorter. Use a parent network of /${maxP-bw} or shorter.`);
+const p=hq?maxP:minP,base=(r.ip&mk(r.p))>>>0,tot=2**(p-r.p),i0=info(base,p),step=2**(32-p),used=nq||tot;
+const L=[];if(hq)L.push(`Hosts:   2^h − 2 ≥ ${hq}  →  h = ${hb}  (2^${hb} − 2 = ${2**hb-2}; 2^${hb-1} − 2 = ${2**(hb-1)-2} is too small)  →  /${maxP}`);
+if(nq)L.push(`Subnets: 2^b ≥ ${nq}  →  b = ${bw}  (2^${bw} = ${2**bw})  →  /${minP} or longer`);
+L.push(`Chosen /${p}: subnets = 2^(${p} − ${r.p}) = ${tot.toLocaleString()},  usable hosts = ${p>=31?i0.u+' (special /'+p+' rule)':'2^'+(32-p)+' − 2 = '+i0.u}`);
+const tiles=`<div class="big"><div><b class="cnt" data-v="${tot}">0</b><span>Subnets available</span></div><div><b class="cnt" data-v="${i0.u}">0</b><span>Usable hosts per subnet</span></div><div><b>/${p}</b><span>${n2i(i0.mask)}</span></div><div><b class="cnt" data-v="${used*i0.u}">0</b><span>${nq?'Hosts across '+nq+' subnets':'Hosts, all subnets'}</span></div></div>`;
+const ex={'Parent network':n2i(base)+'/'+r.p,'Parent addresses':(2**(32-r.p)).toLocaleString(),'Addresses per subnet':i0.tot,'Addresses in use':(used*i0.tot).toLocaleString(),'Unused addresses':(2**(32-r.p)-used*i0.tot).toLocaleString(),'Spare subnets':tot-used};
+if(hq){ex['Spare hosts / subnet']=i0.u-hq;ex['Host utilisation']=Math.round(hq/i0.u*100)+'%'}
+if(nq)ex['Subnet utilisation']=Math.round(nq/tot*100)+'%';
+let nt='';if(hq===1)nt+='<div class="warn">1 host: the classic rule gives /30. A /32 host route also fits a single host.</div>';
+if(hq===2)nt+='<div class="warn">2 hosts: /30 is the classic answer. /31 (RFC 3021) also works for point-to-point links.</div>';
+if(p>=31)nt+='<div class="warn">/31 has 2 usable addresses and /32 has 1. The network and broadcast rule does not apply.</div>';
+if(nq&&nq!==tot)nt+=`<div class="warn">${nq} is not a power of 2, so ${tot} subnets exist and ${tot-nq} are spare.</div>`;
+const tips=Array.from({length:Math.min(tot,64)},(_,k)=>{const i=info(base+k*step,p);return`<b>Subnet ${k+1}</b>${k<used?(nq?' (requested)':''):' (spare)'}<br>${n2i(i.net)}/${p} · ${i.u} usable<br>${n2i(i.f)} – ${n2i(i.l)}<br>Broadcast ${n2i(i.bc)}<br><i>Click to jump to the table</i>`});
+const map=`<div class="bar">${tips.map((_,k)=>`<div class="sg" data-k="${k}" data-go="sr${k}" style="flex:1;background:${COL[k%8]};opacity:${k<used?1:.28}">${tot<=16?k+1:''}</div>`).join('')}</div>${tot>64?'<p class="mu">The map shows the first 64 subnets.</p>':''}`;
+const trr=[];for(let q=r.p;q<=30;q++){const u=2**(32-q)-2;trr.push(`<tr class="${q===p?'hl':''}" style="--i:${q-r.p}"><td>/${q}</td><td>${n2i(mk(q))}</td><td>${(2**(q-r.p)).toLocaleString()}</td><td>${2**(32-q)}</td><td>${u}</td><td>${hq?(u>=hq?'<span class="ok">fits '+hq+'</span>':'<span class="mu">too small</span>'):''}</td></tr>`)}
+const rows=[];for(let k=0;k<Math.min(tot,256);k++){const i=info(base+k*step,p);rows.push([k+1,...row(i),k<used?'<span class="ok">'+(nq?'requested':'available')+'</span>':'<span class="mu">spare</span>'])}
+$('#out').innerHTML=`<div class="card"><h3>Result for ${n2i(base)}/${r.p}</h3>${tiles}<pre>${L.join('\n')}</pre>${nt}${kv(ex)}<h3 style="margin-top:14px">Subnet map</h3><p class="mu">Hover a segment for details. Click it to jump to its row in the table.</p>${map}</div>
+<div class="card"><h3>Trade-off table: subnets vs hosts</h3><p class="mu">Every prefix this network can be split into. Your chosen prefix is highlighted.</p><div class="tw"><table><thead><tr><th>Prefix</th><th>Mask</th><th>Subnets</th><th>Addresses</th><th>Usable hosts</th><th>Fit</th></tr></thead><tbody>${trr.join('')}</tbody></table></div></div>
+<div class="card"><h3>All subnets</h3><div id="stab">${tbl(['#',...H,'Status'],rows)}</div>${tot>256?'<p class="mu">Showing the first 256 of '+tot.toLocaleString()+'.</p>':''}<p><button class="btn" id="sv">Save to history</button> <button class="btn g" id="ec">Export CSV</button></p></div>`;
+cu();[...document.querySelectorAll('#stab tbody tr')].forEach((t,k)=>t.id='sr'+k);bindSeg(tips);wire('calc','Subnet Calculator',$('#a').value+' hosts='+(hv||'-')+' subnets='+(nv||'-'),tot+' subnets x '+i0.u+' hosts (/'+p+')',{a:$('#a').value,h:hv,n:nv});
+$('#ec').onclick=()=>dl('subnets.csv',['#,Network,Mask,First,Last,Broadcast,Total,Usable',...rows.map(x=>x.slice(0,8).join(','))].join('\n'),'text/csv')})};
+const dept=[['Administration',100],['Development',50],['Networking',25],['CCTV',10],['Guest Wi-Fi',5]];
+V.vlsm=()=>{const P=pre();if(P.dept){dept.length=0;P.dept.forEach(d=>dept.push(d))}card(`<h2>VLSM Planner</h2><p class="mu">Sorted largest-first, aligned to block boundaries, no overlap. Edit, add or remove rows.</p>${baseIn('a',P.a||'192.168.10.0/24')}<div id="dl"></div><button class="btn g" id="add">+ Add department</button>`);out();
+const drawD=()=>{$('#dl').innerHTML=dept.map((d,i)=>`<div class="row" style="grid-template-columns:2fr 1fr auto;margin:8px 0"><input data-i="${i}" data-k="0" value="${d[0]}"><input data-i="${i}" data-k="1" type="number" min="1" value="${d[1]}"><button class="btn g" data-x="${i}">✕</button></div>`).join('');
+$('#dl').querySelectorAll('input').forEach(x=>x.oninput=()=>{dept[x.dataset.i][x.dataset.k]=x.dataset.k==='1'?+x.value:x.value;calc()});$('#dl').querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{dept.splice(b.dataset.x,1);drawD();calc()})};drawD();
+$('#add').onclick=()=>{dept.push(['New LAN',10]);drawD();calc()};
+const rng=(s,e)=>{const o=[];while(s<=e){let z=s===0?2**32:(s&-s)>>>0;while(z>e-s+1)z/=2;o.push([s,z]);s+=z}return o};
+const calc=()=>{const r0=parse($('#a').value);if(r0.e)return $('#out').innerHTML=`<div class="card err">${r0.e}</div>`;
+const blocks=dept.map(d=>({n:String(d[0]||'Unnamed'),h:+d[1]})).filter(d=>d.h>=1).sort((a,b)=>b.h-a.h).map(d=>({...d,b:sz(d.h)}));
+if(!blocks.length)return $('#out').innerHTML='<div class="card mu">Add at least one department with 1 or more hosts.</div>';
+const need=blocks.reduce((a,x)=>a+2**x.b,0);let p=r0.p;while(p>0&&2**(32-p)<need)p--;
+if(2**(32-p)<need)return $('#out').innerHTML='<div class="card err">These requirements exceed the whole IPv4 address space.</div>';
+const base=(r0.ip&mk(p))>>>0,all=2**(32-p),end=base+all;let cur=base;
+const res=blocks.map((x,k)=>{const s=2**x.b;cur=Math.ceil(cur/s)*s;const i=info(cur,32-x.b);cur+=s;return{...x,i,k}});
+const free=cur<end?rng(cur,end-1):[],spare=res.reduce((a,x)=>a+x.i.u-x.h,0),grown=p<r0.p;
+const tips=res.map(x=>`<b>${esc(x.n)}</b><br>${n2i(x.i.net)}/${x.i.p} · ${x.i.u} usable<br>${n2i(x.i.f)} – ${n2i(x.i.l)}<br><i>Click to jump to the table</i>`);
+free.forEach(([s,z])=>tips.push(`<b>Free space</b><br>${n2i(s)} – ${n2i(s+z-1)}<br>${z} addresses<br><i>Click to jump to the table</i>`));
+const seg=res.map((x,k)=>`<div class="sg" data-k="${k}" data-go="vr${k}" style="flex:${x.i.tot};background:${COL[k%8]}">${x.i.tot/all>.09?esc(x.n):''}</div>`).join('')+free.map(([s,z],j)=>`<div class="sg fr" data-k="${res.length+j}" data-go="vfree" style="flex:${z}">${z/all>.09?'free':''}</div>`).join('');
+const banner=grown?`<div class="warn"><b>Network was full.</b> ${n2i((r0.ip&mk(r0.p))>>>0)}/${r0.p} has ${2**(32-r0.p)} addresses but these departments need ${need}. Automatically expanded to the nearest network that fits: <b>${n2i(base)}/${p}</b> (${n2i(base)} – ${n2i(end-1)}). <button class="chip" id="ap">Use ${n2i(base)}/${p} as the input</button></div>`:'';
+const rows=res.map((x,k)=>`<tr id="vr${k}" style="--i:${k}"><td><span class="sw" style="background:${COL[k%8]}"></span>${esc(x.n)}</td><td>${x.h}</td><td>/${x.i.p}</td><td>${n2i(x.i.mask)}</td><td><b>${n2i(x.i.net)}</b></td><td>${n2i(x.i.f)}</td><td>${n2i(x.i.l)}</td><td><b>${n2i(x.i.bc)}</b></td><td>${x.i.tot}</td><td>${x.i.u}</td><td class="ok">${x.i.u-x.h}</td></tr>`).join('');
+const fr=free.map(([s,z])=>{const q=info(s,32-Math.log2(z));return[n2i(s)+'/'+q.p,'<b>'+n2i(q.net)+'</b>','<b>'+n2i(q.bc)+'</b>',z,q.u]});
+$('#out').innerHTML=`<div class="card"><h3>Allocation</h3>${banner}<p class="mu">Hover a segment to see the department. Click it to jump to its row in the table.</p><div class="bar">${seg}</div>${kv({'Parent network':n2i(base)+'/'+p,'Address range':n2i(base)+' – '+n2i(end-1),'Total addresses':all,'Allocated':need+' ('+Math.round(need/all*100)+'%)','Free addresses':all-need,'Spare hosts (all subnets)':spare})}</div>
+<div class="card"><h3>Subnet table</h3><div class="tw" id="vtab"><table><thead><tr>${['Department','Need','Prefix','Mask','Network address','First usable','Last usable','Broadcast address','Total','Usable','Spare hosts'].map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>
+<p class="mu"><b>Network address</b> is the first address of a block (it names the subnet and cannot be assigned). <b>Broadcast address</b> is the last address (also not assignable). <b>Spare hosts</b> = usable hosts minus the hosts you asked for, room to grow without renumbering.</p><p><button class="btn" id="sv">Save to history</button> <button class="btn g" id="csv">Export CSV</button></p></div>
+<div class="card"><h3>Unused address space</h3><div id="vfree">${free.length?tbl(['Free block','Network address','Broadcast address','Addresses','Usable hosts'],fr)+'<p class="mu">Free space is split into valid CIDR blocks so each one has its own network and broadcast address.</p>':'<p class="ok">No free addresses: the network is completely allocated.</p>'}</div></div>`;
+bindSeg(tips);
+const ap=$('#ap');if(ap)ap.onclick=()=>{$('#a').value=n2i(base)+'/'+p;calc()};
+wire('vlsm','VLSM',$('#a').value+' ('+dept.length+' depts)',res.length+' subnets, '+need+'/'+all+' used'+(grown?' (expanded to /'+p+')':''),{a:$('#a').value,dept:JSON.parse(JSON.stringify(dept))});
+$('#csv').onclick=()=>dl('vlsm.csv',['Department,Need,Network,Mask,First,Last,Broadcast,Total,Usable,Spare',...res.map(x=>[x.n,x.h,n2i(x.i.net)+'/'+x.i.p,n2i(x.i.mask),n2i(x.i.f),n2i(x.i.l),n2i(x.i.bc),x.i.tot,x.i.u,x.i.u-x.h].join(','))].join('\n'),'text/csv')};
+$('#a').oninput=calc;calc()};
+V.binary=()=>{let ip=i2n('192.168.1.10'),p=26;card(`<h2>Binary Lab</h2><p class="mu">Click any bit to flip it. Drag the slider to move the network/host boundary.</p><div id="bb"></div><label>Prefix: <b id="pv"></b></label><input id="pr" type="range" min="0" max="32" value="${p}">`);const o=out();
+const draw=()=>{const m=mk(p),net=(ip&m)>>>0;$('#pv').textContent='/'+p;let h='';for(let oc=0;oc<4;oc++){h+='<div class="oc">';for(let b=0;b<8;b++){const k=oc*8+b,v=(ip>>>(31-k))&1;h+=`<button class="bit ${k<p?'n':'h'} ${v?'':'z'}" data-k="${k}">${v}</button>`}h+='</div>'}
+$('#bb').innerHTML=`<div class="bits">${h}</div><div class="mu"><span style="color:#6366f1">■</span> network bits (${p}) <span style="color:#0891b2">■</span> host bits (${32-p})</div>`;
+o.innerHTML=`<div class="card">${kv({IP:n2i(ip),Mask:n2i(m),Network:n2i(net),Broadcast:n2i((net|~m)>>>0)})}<pre>IP    ${bin(ip)}  ${n2i(ip)}\nMask  ${bin(m)}  ${n2i(m)}\nAND   ${bin(net)}  ${n2i(net)}</pre></div>`;
+document.querySelectorAll('.bit').forEach(b=>b.onclick=()=>{ip=(ip^(1<<(31-b.dataset.k)))>>>0;draw()})};$('#pr').oninput=e=>{p=+e.target.value;draw()};draw()};
+// ---------- History ----------
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const setH=a=>{try{localStorage.setItem('ns_h',JSON.stringify(a))}catch(e){}};
+V.hist=()=>{const h=hist();card(`<h2>History</h2><p class="mu">Reopen, duplicate or delete saved calculations. Stored only in this browser.</p>${h.length?`<p><button class="btn g" id="ej">Export JSON</button> <button class="btn g" id="ec">Export CSV</button> <button class="btn g" id="ca">Clear all</button></p>${tbl(['When','Type','Input','Result','Actions'],h.map(x=>[x.t,x.type,esc(x.inp),esc(x.sum),`<button class="chip" data-o="${x.id}">Reopen</button> <button class="chip" data-c="${x.id}">Duplicate</button> <button class="chip" data-d="${x.id}">Delete</button>`]))}`:'<p class="mu">Nothing saved yet. Use Save to history on any result.</p>'}`);
+if(!h.length)return;
+$('#ej').onclick=()=>dl('history.json',JSON.stringify(h,null,2),'application/json');
+$('#ec').onclick=()=>dl('history.csv','When,Type,Input,Result\n'+h.map(x=>[x.t,x.type,x.inp,x.sum].map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\n'),'text/csv');
+$('#ca').onclick=()=>{if(confirm('Delete all saved calculations?')){setH([]);shell()}};
+document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{setH(h.filter(x=>x.id!==b.dataset.d));shell()});
+document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const x=h.find(y=>y.id===b.dataset.c);setH([{...x,id:Date.now()+'-'+Math.random().toString(36).slice(2,6),t:new Date().toLocaleString()},...h]);shell();toast('Duplicated')});
+document.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const x=h.find(y=>y.id===b.dataset.o);if(!x.tab)return toast('This older entry cannot be reopened');S.pre=x.data||{};S.ws='sub';S.tab=x.tab;shell()})};
+shell();
+</script></body></html>
